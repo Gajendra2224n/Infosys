@@ -1,2 +1,0 @@
-greet()
-print(message)
