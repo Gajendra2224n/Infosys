@@ -28,9 +28,9 @@ def add_logs():
 print("Logs added successfully")
 add_logs()
 
-#Tsk 4: read from 3rd entryh to Eof
+#Task 4: read from 3rd entry to EOF
 
-print("]\n4. Rading fromm 3rd entry to EOF:")
+print("]\n4. Reading fromm 3rd entry to EOF:")
 with open("day 3/time.txt", "r") as f:
     f.readlines()
     f.readlines()
