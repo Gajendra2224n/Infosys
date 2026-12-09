@@ -5,7 +5,7 @@ import smtplib
 
 sender = "gajendra2224n@gmail.com"
 receiver = "lalitttkumar07@gmail.com"
-password="zhnb efcg espr pbnj"
+password="your password please"
 message= "Subject : test email \n\nThis is a test email.    "
 
 

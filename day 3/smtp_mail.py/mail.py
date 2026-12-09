@@ -8,7 +8,7 @@ from getpass import getpass
 
 sender = "gajendra2224n@gmail.com" 
 receiver = "lalitttkumar07@gmail.com"
-password = getpass("zhnb efcg espr pbnj")
+password = getpass("your password")
 
 msg = EmailMessage()
 
