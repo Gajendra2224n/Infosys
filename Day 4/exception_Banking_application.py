@@ -46,8 +46,12 @@ while True:
             bank.check_balance(acc)
     except ValueError:
         print("Invalid input. Please enter a valid number.")
+    except InsufficientFundError as e:
+        print(f"Insufficient funds: {e}")
+    except (InvalidAccountError, AccountNotError, AccountExistError) as e:
+        print(f"Account error: {e}")
+    except BankError as e:
+        print(f"Bank error: {e}")
     except Exception as e:
         print(f"An error occurred: {e}")
-
-
     

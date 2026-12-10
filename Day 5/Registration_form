@@ -1,0 +1,98 @@
+import tkinter as tk
+from tkinter import messagebox
+
+#Create main window
+root=tk.Tk()
+root.title("REGISTRATION FORM")
+root.geometry('550x650')
+root.resizable(False, False)
+
+#Heading
+heading = tk.Label(root,text="REGISTRATION FORM", font=("Arial", 20, "bold"))
+heading.pack(pady=20)
+
+#Main frame
+frame = tk.Frame(root)
+frame.pack(pady=20)
+
+# main
+tk.Label(frame, text="Name:").grid(row=0, column=0, padx=10, pady=10, sticky='w')
+
+name_entry = tk.Entry(frame, width=30)
+name_entry.grid(row=0, column=1, padx=10, pady=10, sticky='w')
+
+#Email
+tk.Label(frame, text="email:").grid(row=1, column=0, padx=10, pady=10, sticky='w')
+email_entry = tk.Entry(frame, width=30)
+email_entry.grid(row=1, column=1, padx=10, pady=10, sticky='w')
+
+#mobile number
+tk.Label(frame, text="Mobile Number:").grid(row=2, column=0, padx=10, pady=10, sticky='w')
+mobile_number_entry = tk.Entry(frame, width=30)
+mobile_number_entry.grid(row=2, column=1, padx=10, pady=10, sticky='w')
+
+#age
+tk.Label(frame, text='age:').grid(row=3, column=0, padx=10, pady=10, sticky='w')
+age_spinbox = tk.Spinbox(frame, from_=1, to=100, width=30)
+age_spinbox.grid(row=3, column=1, padx=10, pady=10, sticky='w')
+
+# Gender
+tk.Label(frame, text='gender').grid(row=4, column=0, padx=10, pady=10, sticky='w')
+gender = tk.StringVar(value="Male")
+
+tk.Radiobutton(frame, text="Male", variable=gender, value="Male").grid(row=4, column=1, padx=10, pady=10, sticky='w')
+tk.Radiobutton(frame, text="Female", variable=gender, value="Female").grid(row=4, column=2, padx=10, pady=10, sticky='w')
+
+# Hobbies
+tk.Label(frame, text="hobbies:").grid(row=4, column=0, padx=8, pady=10, sticky='w')
+reading=tk.BooleanVar()
+sports=tk.BooleanVar()
+music=tk.BooleanVar()
+
+tk.Checkbutton(frame, text="reading",variable=reading).grid(row=5, column=1, sticky='w')
+tk.Checkbutton(frame, text="sports", variable=sports).grid(row=5, column=2, sticky='w')
+tk.Checkbutton(frame, text="music", variable=music).grid(row=5, column=3, sticky='w')
+
+#Address
+tk.Label(frame, text="Address").grid(row=6, column=0, padx=10, pady=10, sticky='w')
+address_entry = tk.Entry(frame, width=30)
+address_entry.grid(row=6, column=1, padx=10, pady=10, sticky='w')
+
+#submit function
+def submit_from():
+    name= name_entry.get()
+    email= email_entry.get()
+    mobile_number= mobile_number_entry.get()
+    age= age_spinbox.get()
+    selected_gender= gender.get()
+
+    address= address_entry.get().strip()
+
+    hobbies=[]
+
+    if reading.get():
+        hobbies.append("Reading")
+
+    if sports.get():
+        hobbies.append("Sports")
+
+    if music.get():
+        hobbies.append("Music")
+
+# Display data in terminal
+
+    print("\n---- REGISTRATION DETAILS ----")
+    print("Name:",name)
+    print("Email:",email)
+    print("Mobile Number:",mobile_number)
+    print("Age:",age)
+    print("Hobbies:",hobbies)
+    print("age:",age)
+    print("Gender:", selected_gender)
+    print("Address:",address)
+
+    print("-_-_-_-_-_-_-_-_-_-_-_")
+
+submit_button=tk.Button(root,text="Submit",font=("Arial", 12, "bold"),command=submit_from)
+submit_button.pack(pady=20)
+root.mainloop()
